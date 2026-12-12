@@ -136,3 +136,80 @@ export function daysSince(iso: string): number {
   const b = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.max(0, Math.round((b - a) / 86_400_000));
 }
+
+/* ── Backup ──────────────────────────────────────────────────────────── */
+
+const BACKUP_KEY = "gymform:backup-at";
+
+/** When the data was last copied out, as an ISO timestamp, or null. */
+export const useLastBackup = () => useStored<string | null>(BACKUP_KEY, null);
+
+/** Everything the app remembers, as text that can be kept somewhere else. */
+export function exportData(): string {
+  return JSON.stringify({
+    app: "gym-form",
+    version: 1,
+    savedAt: new Date().toISOString(),
+    progress: read<Progress>(PROGRESS_KEY, NO_PROGRESS),
+    log: read<Log>(LOG_KEY, NO_LOG),
+  });
+}
+
+export function markBackedUp() {
+  write<string>(BACKUP_KEY, new Date().toISOString());
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+const text = (v: unknown): string => (typeof v === "string" ? v : "");
+
+/**
+ * Replace what's on this phone with a backup made by `exportData`.
+ *
+ * The text has been through a notes app and a clipboard, so nothing in it is
+ * trusted: every field is rebuilt from scratch and anything of the wrong shape
+ * is dropped. Returns what was restored, or a message saying why it wasn't.
+ */
+export function importData(
+  raw: string,
+  knownDay: (id: string) => boolean,
+): { ok: true; weights: number; settings: number } | { ok: false; error: string } {
+  let data: unknown;
+  try {
+    data = JSON.parse(raw.trim());
+  } catch {
+    return { ok: false, error: "This is not a complete backup. Copy the whole text and paste it again." };
+  }
+  if (!isRecord(data) || data.app !== "gym-form" || !isRecord(data.log)) {
+    return { ok: false, error: "This text is not a Gym Form backup." };
+  }
+
+  const sets: Log["sets"] = {};
+  if (isRecord(data.log.sets)) {
+    for (const [key, v] of Object.entries(data.log.sets)) {
+      if (isRecord(v) && text(v.weight)) sets[key] = { weight: text(v.weight), at: text(v.at) };
+    }
+  }
+  const gear: Log["gear"] = {};
+  if (isRecord(data.log.gear)) {
+    for (const [key, v] of Object.entries(data.log.gear)) {
+      if (isRecord(v) && (text(v.setting) || text(v.note))) {
+        gear[key] = { setting: text(v.setting), note: text(v.note) };
+      }
+    }
+  }
+
+  const p = isRecord(data.progress) ? data.progress : {};
+  const last = isRecord(p.last) && knownDay(text(p.last.id)) && text(p.last.at)
+    ? { id: text(p.last.id), at: text(p.last.at) }
+    : undefined;
+  const progress: Progress = {
+    next: knownDay(text(p.next)) ? text(p.next) : NO_PROGRESS.next,
+    last,
+    history: Array.isArray(p.history) ? p.history.filter((h): h is string => typeof h === "string").slice(-40) : [],
+  };
+
+  write<Log>(LOG_KEY, { sets, gear });
+  write<Progress>(PROGRESS_KEY, progress);
+  return { ok: true, weights: Object.keys(sets).length, settings: Object.keys(gear).length };
+}
