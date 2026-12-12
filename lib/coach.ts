@@ -291,7 +291,21 @@ export const COACH: Topic[] = [
         q: "Where is my data saved?",
         a: [
           "On this phone only. Your place in the queue, your weights, machine settings and notes are stored inside this app's browser storage.",
-          "There is no account and nothing is sent anywhere. If you clear Safari's website data, delete the home screen app, or change phones, the log starts empty.",
+          "There is no account and nothing is sent anywhere. App updates do not touch your data.",
+          [
+            "Deleting the home screen shortcut wipes it.",
+            "A new phone starts empty.",
+            "A change of web address starts empty.",
+            "Safari and the home screen shortcut keep separate data. Always open the app from the same shortcut.",
+          ],
+        ],
+      },
+      {
+        q: "How do I back up my data?",
+        a: [
+          "Open Back up and restore from the home screen. Tap Back up now, then save the text to your Notes app. It holds your weights, machine settings, notes and your place in the queue.",
+          "Do it about once a month, and before you delete the shortcut or change phones.",
+          "To get it back, copy that text, paste it into the Restore box and tap Restore. This replaces whatever is on the phone at that moment.",
         ],
       },
       {

@@ -18,7 +18,8 @@ behind the plan.
   weight, missed days, lower back, fat loss, weekly sets.
 
 The queue and the log are stored in the phone's `localStorage` (`lib/store.ts`).
-There is no account and no server.
+There is no account and no server. `/backup` copies that data out as text and
+restores it, so it can survive a deleted shortcut or a new phone.
 
 The illustrations come from the [workout-guide](https://github.com/bryllim/workout-guide)
 catalogue — three drawn frames per exercise, registered and cross-faded into a
