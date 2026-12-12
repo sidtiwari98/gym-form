@@ -31,11 +31,14 @@ CAP = 0.09         # max accepted correction, as a fraction of the box
 
 # Verified by eye against the uncorrected overlay: on these the search locks
 # onto the wrong structure and registers worse than not correcting at all.
-REJECT = {"barbell-row", "leg-extension"}
+REJECT = {"leg-extension", "bird-dog"}
 
 # Verified by eye: these change camera angle between frames, or draw the top of
 # the rep as frame 2, so the derived middle frame is wrong.
-MIDDLE = {"lateral-raise": 1, "cable-curl": 1, "tricep-pushdown": 1, "rope-tricep-pushdown": 1}
+MIDDLE = {
+    "lateral-raise": 1, "tricep-pushdown": 1, "rope-tricep-pushdown": 1,
+    "smith-machine-squat": 3, "dumbbell-bench-press": 3, "bird-dog": 2,
+}
 
 
 def mask(root, slug, i):

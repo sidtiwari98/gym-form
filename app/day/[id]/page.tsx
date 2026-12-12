@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import DayWork from "@/components/DayWork";
-import { DAYS, getDay } from "@/lib/routine";
+import Back from "@/components/Back";
+import SessionWork from "@/components/SessionWork";
+import { DAYS, getDay, tone } from "@/lib/routine";
 
 export function generateStaticParams() {
   return DAYS.map((d) => ({ id: d.id }));
@@ -13,33 +14,43 @@ export default async function DayPage({ params }: { params: Promise<{ id: string
   if (!day) notFound();
 
   return (
-    <main className="pt-6">
-      <Link href="/" className="inline-flex items-center gap-1 text-[14px] text-[var(--muted)] -ml-1 mb-4">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="m15 6-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        Week
-      </Link>
+    <main className="pt-5" style={tone(day)}>
+      <Back href="/">Home</Back>
 
-      <header className="mb-5">
-        <div className="text-[13px] font-bold uppercase tracking-wider text-[var(--accent)]">
-          {day.subtitle}
+      <header className="card-tone p-5 mb-2.5">
+        <div className="label" style={{ color: "var(--tone)" }}>
+          {day.subtitle} · about {day.minutes} min
         </div>
-        <h1 className="text-[27px] font-bold tracking-tight mt-0.5">{day.name}</h1>
-        {day.focus && <p className="text-[14px] text-[var(--muted)] mt-1">{day.focus}</p>}
-        {day.blurb && (
-          <p className="text-[14px] leading-relaxed text-[var(--muted)] mt-2.5">{day.blurb}</p>
-        )}
+        <h1 className="text-[40px] font-extrabold tracking-tight leading-none mt-2">{day.name}</h1>
+        <p className="text-[15px] leading-relaxed text-[var(--muted)] mt-3">{day.blurb}</p>
       </header>
 
-      {day.rest ? (
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-center">
-          <div className="text-[15px] font-semibold">Nothing scheduled</div>
-          <p className="text-[14px] text-[var(--muted)] mt-1">Take the day off.</p>
-        </div>
-      ) : (
-        <DayWork day={day} />
-      )}
+      <ul className="card p-4 mb-6 space-y-2 text-[14px] leading-snug">
+        <Rule name="Warm up">10 min light cardio, then one light set of the first exercise.</Rule>
+        <Rule name="Each set">Same weight for all 3 sets. Stop with 1–2 good reps left.</Rule>
+        <Rule name="Short on time">Skip the last block.</Rule>
+      </ul>
+
+      <SessionWork day={day} />
+
+      <Link
+        href="/help"
+        className="mt-7 block text-center text-[15px] font-semibold underline underline-offset-4"
+        style={{ color: "var(--tone)" }}
+      >
+        Unsure about something? Open the coach notes
+      </Link>
     </main>
+  );
+}
+
+function Rule({ name, children }: { name: string; children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span className="shrink-0 w-[92px] font-bold" style={{ color: "var(--tone)" }}>
+        {name}
+      </span>
+      <span>{children}</span>
+    </li>
   );
 }

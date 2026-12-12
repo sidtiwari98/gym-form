@@ -45,7 +45,7 @@ export default function GuideViewer({ ex, art }: { ex: Exercise; art: GuideArt }
     <div>
       <button
         onClick={() => setPlaying((p) => !p)}
-        className="relative block w-full rounded-2xl bg-[var(--panel)] border border-[var(--line)] overflow-hidden"
+        className="stage relative block w-full rounded-[26px] overflow-hidden shadow-[var(--shadow)]"
         aria-label={playing ? "Pause" : "Play"}
       >
         <div className="aspect-square">
@@ -53,11 +53,11 @@ export default function GuideViewer({ ex, art }: { ex: Exercise; art: GuideArt }
         </div>
       </button>
 
-      <div className="mt-3 rounded-2xl bg-[var(--panel)] border border-[var(--line)] p-3">
+      <div className="card mt-2.5 p-3">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setPlaying((p) => !p)}
-            className="shrink-0 w-11 h-11 rounded-full bg-[var(--accent)] text-black grid place-items-center"
+            className="shrink-0 w-11 h-11 rounded-full bg-[var(--tone)] text-[var(--on-tone)] grid place-items-center"
             aria-label={playing ? "Pause" : "Play"}
           >
             {playing ? (
@@ -76,7 +76,7 @@ export default function GuideViewer({ ex, art }: { ex: Exercise; art: GuideArt }
 
           <button
             onClick={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
-            className="shrink-0 h-11 px-3 rounded-xl bg-[var(--panel-2)] border border-[var(--line)] text-sm font-semibold tabular-nums"
+            className="shrink-0 h-11 px-3 rounded-xl bg-[var(--panel-2)] text-sm font-bold tabular-nums"
           >
             {speed}×
           </button>
@@ -92,7 +92,7 @@ export default function GuideViewer({ ex, art }: { ex: Exercise; art: GuideArt }
 export function GuideCredit() {
   const c = GUIDE_CREDIT;
   return (
-    <p className="mt-2 text-[11px] leading-relaxed text-[var(--muted)]">
+    <p className="mt-2 px-1 text-[11px] leading-relaxed text-[var(--muted)]">
       Illustration from{" "}
       <a href={c.workUrl} className="underline underline-offset-2">{c.work}</a> by{" "}
       <a href={c.creatorUrl} className="underline underline-offset-2">{c.creator}</a>, after{" "}

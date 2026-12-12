@@ -1,70 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0d12;
+  --bg: #090b10;
   --panel: #141922;
-  --panel-2: #1b222d;
-  --line: #27303d;
-  --text: #e8edf5;
-  --muted: #93a1b5;
-  --accent: #ffb340;
-  --accent-dim: #4a3617;
+  --panel-2: #1d2430;
+  --line: #262e3b;
+  --text: #eef2f8;
+  --muted: #98a5b8;
+
+  /* Upper days are amber, lower days teal. `--tone` is whichever applies here. */
+  --upper: #ffb547;
+  --lower: #3dd9c1;
+  --accent: var(--upper);
+  --tone: var(--accent);
+  /* Text that sits on a block of solid tone. */
+  --on-tone: #0b0e13;
+
+  --shadow: none;
 
   /* Figure palette */
-  --fig: #c9d4e3;
-  --fig-edge: #141922;
-  --fig-far: #56626f;
-  --gear: #7f8ea3;
-  --gear-dark: #3a4553;
-  --pad: #3d4a5c;
-  --frame: #566476;
-  --cable: #6c7a8c;
-  --floor: #2b3542;
+  --fig: #f1f5fb;
   --m1: #ff8a3d;
   --m2: #3ec5f0;
-  --cue: #ffd166;
   --bad: #ff6b6b;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f7fa;
-    --panel: #ffffff;
-    --panel-2: #eef2f7;
-    --line: #d9e0ea;
-    --text: #131820;
-    --muted: #5c6a7d;
-    --accent: #b45309;
-    --accent-dim: #fde9c8;
-
-    --fig: #414d5f;
-    --fig-edge: #ffffff;
-    --fig-far: #a7b3c2;
-    --gear: #77879b;
-    --gear-dark: #cbd4e0;
-    --pad: #b4c0cf;
-    --frame: #8b98a9;
-    --cable: #94a2b3;
-    --floor: #cdd6e1;
-    --m1: #e2591b;
-    --m2: #1690b8;
-    --cue: #a16207;
-    --bad: #c2331f;
-  }
-}
-
-@theme inline {
-  --color-bg: var(--bg);
-  --color-panel: var(--panel);
-  --color-panel2: var(--panel-2);
-  --color-line: var(--line);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
 }
 
 html {
   background: var(--bg);
+  /* Dark only, whatever the phone is set to. Keeps form controls and scrollbars dark too. */
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -75,6 +39,7 @@ body {
   /* Room for the iPhone home indicator when this runs as an installed PWA. */
   padding-bottom: env(safe-area-inset-bottom);
   overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Taps shouldn't leave a flashing highlight on a phone. */
@@ -83,7 +48,103 @@ body {
 }
 
 input[type="range"] {
-  accent-color: var(--accent);
+  accent-color: var(--tone);
+}
+
+@layer components {
+  /* The one surface everything sits on. No outline: the fill does the work. */
+  .card {
+    background: var(--panel);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  /* A card washed with the day's colour, for the thing that matters on a screen. */
+  .card-tone {
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 70%),
+      color-mix(in srgb, var(--tone) 9%, var(--panel));
+  }
+
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .btn-tone {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 54px;
+    border-radius: 18px;
+    background: var(--tone);
+    color: var(--on-tone);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .btn-tone:active {
+    opacity: 0.88;
+  }
+
+  /* Where a drawing sits: a soft pool of the day's colour behind the figure. */
+  .stage {
+    background:
+      radial-gradient(70% 60% at 50% 45%, color-mix(in srgb, var(--tone) 20%, transparent), transparent 75%),
+      var(--panel-2);
+  }
+
+  .field {
+    width: 100%;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    padding: 0 14px;
+    /* 16px or iOS zooms the page when the field is focused. */
+    font-size: 17px;
+    font-weight: 600;
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--tone);
+  }
+  .field::placeholder {
+    font-weight: 400;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  /* Tap-to-open rows, shared by the coach notes and the form guide. */
+  .fold > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .fold > summary > svg {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.15s;
+  }
+  .fold[open] > summary > svg {
+    transform: rotate(90deg);
+  }
+  .fold + .fold {
+    border-top: 1px solid var(--line);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

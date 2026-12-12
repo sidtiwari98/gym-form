@@ -38,32 +38,19 @@ export type GuideArt = {
   offsets: [Pt, Pt, Pt];
 };
 
-/**
- * Every exercise in the routine that the catalogue covers.
- *
- * Two pairs share art: the catalogue has no barbell curl distinct from the
- * EZ-bar one, and no reverse-grip pushdown — in both cases the same movement
- * with a different grip or bar.
- */
+/** Every exercise in the routine. The catalogue covers all of them. */
 export const GUIDE_ART: Record<string, GuideArt> = {
   "assisted-pull-up": { source: "assisted-pull-up", order: [1, 2, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
-  "back-extension": { source: "back-extension", order: [1, 2, 3], offsets: [[-0.0234, 0.0312], [0, 0], [0, 0]] },
-  "barbell-back-squat": { source: "squat", order: [1, 2, 3], offsets: [[-0.0078, -0.0078], [0, 0], [0.0156, -0.0547]] },
-  "barbell-bench-press": { source: "bench-press", order: [1, 2, 3], offsets: [[0.0391, 0.0625], [0, 0], [0.0312, 0.0391]] },
-  "barbell-overhead-press": { source: "overhead-press", order: [1, 2, 3], offsets: [[0.0078, -0.0156], [0, 0], [0, 0.0156]] },
-  "bent-over-barbell-row": { source: "barbell-row", order: [1, 2, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
-  "cable-curl": { source: "cable-curl", order: [2, 1, 3], offsets: [[0, 0], [0, 0.0391], [0, 0]] },
+  "bird-dog": { source: "bird-dog", order: [1, 2, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
   "cable-face-pull": { source: "face-pull", order: [1, 3, 2], offsets: [[-0.0234, 0], [-0.0234, 0], [0, 0]] },
   "cable-pushdown-bar": { source: "tricep-pushdown", order: [2, 1, 3], offsets: [[0, 0], [-0.0078, 0.0312], [0, 0]] },
   "cable-pushdown-rope": { source: "rope-tricep-pushdown", order: [2, 1, 3], offsets: [[0, 0], [-0.0078, 0.0312], [0, 0]] },
-  "cable-reverse-curl": { source: "reverse-curl", order: [2, 1, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
-  "cable-reverse-grip-pushdown": { source: "tricep-pushdown", order: [2, 1, 3], offsets: [[0, 0], [-0.0078, 0.0312], [0, 0]] },
   "chest-press": { source: "machine-chest-press", order: [1, 2, 3], offsets: [[-0.0156, 0.0312], [0, 0], [0, 0]] },
-  "close-grip-lat-pulldown": { source: "close-grip-lat-pulldown", order: [1, 2, 3], offsets: [[-0.0078, 0.0312], [0, 0], [0, 0]] },
   "db-curl": { source: "bicep-curl", order: [1, 2, 3], offsets: [[-0.0078, 0.0312], [0, 0], [0, 0]] },
   "db-lateral-raise": { source: "lateral-raise", order: [2, 1, 3], offsets: [[0, 0], [0, 0.0234], [0, 0]] },
-  "dips": { source: "dip", order: [1, 2, 3], offsets: [[0, 0.09], [0, 0], [0.0078, -0.0625]] },
   "ez-bar-curl": { source: "ez-bar-curl", order: [1, 2, 3], offsets: [[0, 0.0312], [0, 0], [0, 0]] },
+  "farmers-carry": { source: "farmer-carry", order: [1, 2, 3], offsets: [[0, -0.0078], [0, 0], [-0.0078, 0]] },
+  "flat-db-press": { source: "dumbbell-bench-press", order: [1, 3, 2], offsets: [[0.0078, 0.0312], [0.0078, 0], [0, 0]] },
   "hammer-curl": { source: "hammer-curl", order: [1, 2, 3], offsets: [[-0.0078, 0.0312], [0, 0], [0, 0]] },
   "hip-abduction": { source: "hip-abduction-machine", order: [2, 1, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
   "hip-adduction": { source: "hip-adduction-machine", order: [1, 2, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
@@ -76,12 +63,9 @@ export const GUIDE_ART: Record<string, GuideArt> = {
   "machine-shoulder-press": { source: "machine-shoulder-press", order: [1, 3, 2], offsets: [[0, 0], [0, -0.0156], [0, 0]] },
   "pec-deck-fly": { source: "pec-deck", order: [1, 3, 2], offsets: [[0.0078, 0], [0.0078, 0], [0, 0]] },
   "rear-delt-fly": { source: "rear-delt-fly", order: [1, 2, 3], offsets: [[0, 0], [0, 0], [0, 0]] },
-  "seated-calf-raise": { source: "seated-calf-raise", order: [1, 2, 3], offsets: [[0.0078, 0.0234], [0, 0], [0, 0]] },
   "seated-row-machine": { source: "seated-row", order: [1, 2, 3], offsets: [[0.0234, 0.0234], [0, 0], [0, 0]] },
-  "shrugs": { source: "shrug", order: [2, 1, 3], offsets: [[0, 0], [0, 0], [0, 0.0156]] },
+  "smith-squat": { source: "smith-machine-squat", order: [1, 3, 2], offsets: [[0, 0.0469], [0, 0], [0, 0]] },
   "standing-calf-raise": { source: "standing-calf-raise", order: [1, 2, 3], offsets: [[0.0078, 0.0391], [0, 0], [0.0391, 0.0078]] },
-  "straight-arm-pulldown": { source: "straight-arm-pulldown", order: [1, 3, 2], offsets: [[-0.0156, 0.0312], [-0.0156, 0], [0, 0]] },
-  "straight-bar-curl": { source: "ez-bar-curl", order: [1, 2, 3], offsets: [[0, 0.0312], [0, 0], [0, 0]] },
 };
 
 export const getGuideArt = (slug: string): GuideArt | undefined => GUIDE_ART[slug];

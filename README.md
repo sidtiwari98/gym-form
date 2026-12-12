@@ -1,7 +1,24 @@
 # Gym Form
 
-Mobile-first form reference for a 5-day upper / lower / arms split. Pick the day,
-tap an exercise, and see the movement animated with the coaching cues underneath.
+A phone-first gym companion for a four-session upper / lower plan. It shows the
+next session to do, animates each exercise with the coaching cues underneath,
+remembers your weights and machine settings, and carries the coaching notes
+behind the plan.
+
+## How it's used
+
+- **Home** shows the next session. Upper days are amber and lower days teal
+  throughout (`--tone` in `app/globals.css`). Sessions run as a queue — Upper 1, Lower 1,
+  Upper 2, Lower 2 — with no weekdays, so a missed day just pauses it.
+- **A session** lists its exercises with sets, reps and the target muscle.
+  "Done" at the bottom moves the queue on.
+- **An exercise** shows today's target, a log (weight, machine setting,
+  a note), the animation, a link to real videos, and the form guide.
+- **Coach notes** (`/help`) answer the questions about the plan: rest, adding
+  weight, missed days, lower back, fat loss, weekly sets.
+
+The queue and the log are stored in the phone's `localStorage` (`lib/store.ts`).
+There is no account and no server.
 
 The illustrations come from the [workout-guide](https://github.com/bryllim/workout-guide)
 catalogue — three drawn frames per exercise, registered and cross-faded into a
@@ -37,8 +54,10 @@ production server has neither restriction.
 | --- | --- |
 | `lib/guide.ts` | Exercise slug -> catalogue art, frame order, registration offsets |
 | `lib/types.ts` | Exercise shape and the muscle vocabulary |
-| `lib/exercises/` | The 36 exercises, grouped by muscle: naming, cues, mistakes |
-| `lib/routine.ts` | The week, sets and reps, and the A/B swaps |
+| `lib/exercises/` | The exercises, grouped by muscle: naming, setup, cues, mistakes |
+| `lib/routine.ts` | The four sessions: order, sets, reps, rest, back-to-back pairs |
+| `lib/coach.ts` | The coach notes shown on `/help` |
+| `lib/store.ts` | Queue position and the exercise log, in `localStorage` |
 | `components/GuideFigure.tsx` | Stacks the three frames and cross-fades them |
 | `components/GuideViewer.tsx` | Plays the rep; play/pause, scrub, speed |
 | `scripts/register-guide-frames.py` | Regenerates the table in `lib/guide.ts` |
@@ -51,7 +70,7 @@ give it artwork, below.
 
 ## Catalogue artwork
 
-All 36 exercises in the routine are covered. Three things shape how it works:
+Every exercise in the routine is covered. Three things shape how it works:
 
 - **The frames need registering before they can be animated.** They are
   separately drawn illustrations rather than frames of one scene, so the whole
@@ -65,12 +84,12 @@ All 36 exercises in the routine are covered. Three things shape how it works:
   most of the ink, so the best overlap is the one that cancels the movement,
   pulling the bottom of a squat back up to meet the top. It scores over the
   floor of the frame first, then over the ink that survived in all three, which
-  is the equipment. Two exercises where it locks onto the wrong structure are
+  is the equipment. Exercises where it locks onto the wrong structure are
   rejected by name in the script, and corrections are capped.
 - **The rep ping-pongs**, so which end of `order` comes first doesn't matter —
   the cycle reads the same in either direction. Having the *middle* frame right
   does. It's derived (the two least-alike frames are the extremes), which is
-  wrong for four exercises that change camera angle between frames; those are
+  wrong for exercises that change camera angle between frames; those are
   overridden by name.
 
 ### Assets are SVG, and come from the repo not npm

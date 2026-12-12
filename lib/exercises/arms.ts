@@ -37,39 +37,10 @@ export const arms: Exercise[] = [
   },
 
   {
-    slug: "straight-bar-curl",
-    name: "Straight Bar Curl",
-    gear: "Barbell",
-    pattern: "Elbow flexion",
-    primary: ["biceps"],
-    secondary: ["forearms"],
-    tempo: 2.8,
-    setup: [
-      { part: "Grip", text: "Hands about shoulder width apart, overhand, bar hanging at arm's length." },
-    ],
-    bodyPosition: [
-      { part: "Head", text: "Neutral, eyes forward." },
-      { part: "Shoulders", text: "Down and still." },
-      { part: "Elbows", text: "Pinned to your ribs the whole set." },
-      { part: "Wrists", text: "Straight, stacked over your forearm — not curled back under the bar." },
-      { part: "Torso", text: "Upright, no swinging." },
-    ],
-    cues: [
-      "Hands about shoulder width apart. Wrists straight, stacked over your forearms.",
-      "Keep your elbows pinned to your ribs the whole set.",
-      "Squeeze at the top, with your forearms just past vertical.",
-      "If your wrists hurt on the straight bar, switch to the EZ bar instead.",
-    ],
-    mistakes: [
-      ...curlMistakes.slice(0, 2),
-      "Letting the wrists curl back under the bar, which moves the strain to the wrist joint.",
-    ],
-  },
-
-  {
     slug: "db-curl",
-    name: "DB Curl",
+    name: "Dumbbell Curl",
     gear: "Dumbbells",
+    videoQuery: "dumbbell bicep curl proper form",
     pattern: "Elbow flexion",
     primary: ["biceps"],
     secondary: ["forearms"],
@@ -124,65 +95,6 @@ export const arms: Exercise[] = [
   },
 
   {
-    slug: "cable-curl",
-    name: "Cable Curl",
-    aka: "Functional trainer, low pulley",
-    gear: "Cable",
-    pattern: "Elbow flexion",
-    primary: ["biceps"],
-    secondary: ["forearms"],
-    tempo: 2.8,
-    setup: [
-      { part: "Pulley height", text: "Set to the lowest position, bar or straight handle attached." },
-      { part: "Stance", text: "Stand facing the machine, far enough back that the cable has tension even with your arms straight down." },
-    ],
-    bodyPosition: [
-      { part: "Head", text: "Neutral, eyes forward." },
-      { part: "Torso", text: "Still, standing far enough from the stack that the cable pulls slightly forward at the bottom." },
-      { part: "Elbows", text: "Pinned to your sides for the whole set." },
-      { part: "Arms", text: "Slow lowering all the way to straight." },
-    ],
-    cues: [
-      "The cable keeps tension on your biceps through the whole movement, even at the top. That's the advantage over dumbbells here.",
-      "Stand far enough from the stack that the cable pulls slightly forward at the bottom.",
-      "Keep your elbows pinned and your torso still.",
-      "Lower slowly all the way to a straight arm.",
-    ],
-    mistakes: curlMistakes,
-  },
-
-  {
-    slug: "cable-reverse-curl",
-    name: "Cable Reverse Curl",
-    aka: "Neutral wrist",
-    gear: "Cable",
-    pattern: "Elbow flexion, pronated",
-    primary: ["forearms", "biceps"],
-    tempo: 2.8,
-    setup: [
-      { part: "Pulley height", text: "Lowest position, straight bar attached." },
-      { part: "Stance", text: "Stand facing the machine, close enough that your arms hang straight down to the bar." },
-    ],
-    bodyPosition: [
-      { part: "Head", text: "Neutral, eyes forward." },
-      { part: "Grip", text: "Overhand, knuckles facing up." },
-      { part: "Wrists", text: "Held straight and neutral, not bent back — stop the set the moment they start to collapse." },
-      { part: "Elbows", text: "At your sides, slow and strict." },
-    ],
-    cues: [
-      "Overhand grip, knuckles facing up. Keep your wrist straight, not bent back.",
-      "This works your forearms. Use noticeably less weight than a normal curl.",
-      "Keep your elbows at your sides. Go slow and strict.",
-      "Stop the set the moment your wrist starts to bend under the load.",
-    ],
-    mistakes: [
-      "Loading it like a normal curl and letting the wrists buckle.",
-      "Swinging to get past the sticking point.",
-      "Letting the elbows swing forward at the top.",
-    ],
-  },
-
-  {
     slug: "lying-ez-bar-triceps-extension",
     name: "Lying EZ-Bar Triceps Extension",
     aka: "Skullcrusher",
@@ -219,6 +131,7 @@ export const arms: Exercise[] = [
     slug: "cable-pushdown-bar",
     name: "Cable Pushdown, Straight Bar",
     gear: "Cable",
+    setting: "Pulley height",
     pattern: "Elbow extension",
     primary: ["triceps"],
     tempo: 2.8,
@@ -250,6 +163,7 @@ export const arms: Exercise[] = [
     slug: "cable-pushdown-rope",
     name: "Cable Pushdown, Rope",
     gear: "Cable",
+    setting: "Pulley height",
     pattern: "Elbow extension",
     primary: ["triceps"],
     tempo: 2.8,
@@ -272,36 +186,6 @@ export const arms: Exercise[] = [
       "Never actually separating the rope, which makes it just a worse straight-bar pushdown.",
       "Shrugging and leaning to force out extra reps.",
       "Letting the elbows flare wide.",
-    ],
-  },
-
-  {
-    slug: "cable-reverse-grip-pushdown",
-    name: "Cable Reverse-Grip Pushdown",
-    gear: "Cable",
-    pattern: "Elbow extension, supinated",
-    primary: ["triceps"],
-    tempo: 2.8,
-    setup: [
-      { part: "Pulley height", text: "Highest position, straight bar attached." },
-    ],
-    bodyPosition: [
-      { part: "Head", text: "Neutral, eyes forward." },
-      { part: "Grip", text: "Underhand, palms facing up." },
-      { part: "Elbows", text: "Tight to your sides." },
-      { part: "Wrists", text: "Neutral — don't let them bend back under the load." },
-      { part: "Arms", text: "Full lockout, brief squeeze, controlled return." },
-    ],
-    cues: [
-      "Underhand grip, palms facing up. Use less weight than you would for the overhand version.",
-      "This works a different part of your triceps than the overhand version.",
-      "Keep your elbows tight to your sides. Don't let your wrists bend back under the load.",
-      "Full lockout, a brief squeeze, then a controlled return.",
-    ],
-    mistakes: [
-      "Using the same weight as the straight-bar pushdown and losing the grip position.",
-      "Elbows drifting back behind the body.",
-      "Turning the wrists mid-set because the grip is failing.",
     ],
   },
 ];

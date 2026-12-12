@@ -1,163 +1,130 @@
-import type { Day } from "./types";
+import type { CSSProperties } from "react";
+import type { Day, SetSpec } from "./types";
 
 /**
- * 5-day upper / lower / arms split, on a 7-day cycle.
+ * Four sessions, run as a queue: Upper 1 → Lower 1 → Upper 2 → Lower 2.
  *
- * `index` is the JS day-of-week (0 = Sunday) so today's session can be picked
- * without a lookup table.
+ * There are no weekdays. Each visit is the next session in the list, so a
+ * missed day or a week off just pauses the queue. Both upper days cover chest,
+ * back and shoulders in full, so no muscle depends on one particular day.
  */
+
+const HEAVY = "2 min";
+const LIGHT = "60 sec";
+
 export const DAYS: Day[] = [
   {
-    id: "upper-a",
-    index: 1,
-    name: "Upper A",
-    subtitle: "Heavy / compound",
-    focus: "Chest · Back · Shoulders · Biceps",
-    blurb: "The heavy day. Low reps, long rests, and the lifts you actually want to add weight to.",
+    id: "upper-1",
+    kind: "upper",
+    name: "Upper 1",
+    subtitle: "Heavier",
+    focus: "Chest · Back · Shoulders · Arms",
+    blurb: "The heavier upper day. Fewer reps, more weight, longer rests on the first four lifts.",
+    minutes: 45,
     work: [
-      { slug: "chest-press", sets: "2", reps: "10–12", note: "Easy ramp-up sets to warm the shoulders before benching." },
-      { slug: "barbell-bench-press", sets: "4", reps: "6–8" },
-      { slug: "bent-over-barbell-row", sets: "4", reps: "6–8" },
-      { slug: "barbell-overhead-press", sets: "3", reps: "6–8" },
-      { slug: "assisted-pull-up", sets: "3", reps: "8–10" },
-      { slug: "dips", sets: "3", reps: "8–12" },
-      { slug: "ez-bar-curl", sets: "3", reps: "8–10", swapFor: "straight-bar-curl" },
+      { slug: "flat-db-press", sets: 3, reps: [6, 10], rest: HEAVY, target: "Chest" },
+      { slug: "seated-row-machine", sets: 3, reps: [8, 10], rest: HEAVY, target: "Lats and middle back", note: "Narrow grip, palms facing each other. Elbows close to your sides." },
+      { slug: "machine-shoulder-press", sets: 3, reps: [8, 10], rest: HEAVY, target: "Front and side shoulder", note: "Neutral grip (palms facing each other) if the machine has it." },
+      { slug: "assisted-pull-up", sets: 3, reps: [8, 10], rest: HEAVY, target: "Lats" },
+      { slug: "db-lateral-raise", sets: 3, reps: [12, 15], rest: LIGHT, target: "Side shoulder", pair: "a" },
+      { slug: "cable-face-pull", sets: 3, reps: [12, 15], rest: LIGHT, target: "Rear shoulder and upper back", pair: "a" },
+      { slug: "ez-bar-curl", sets: 3, reps: [10, 12], rest: LIGHT, target: "Biceps", pair: "b" },
+      { slug: "cable-pushdown-rope", sets: 3, reps: [10, 12], rest: LIGHT, target: "Triceps", pair: "b" },
     ],
   },
   {
-    id: "lower-a",
-    index: 2,
-    name: "Lower A",
-    subtitle: "Heavy / compound",
-    focus: "Quads · Hamstrings · Glutes · Calves",
-    blurb: "Squat day. Everything after it is there to cover the hinge and the calves.",
+    id: "lower-1",
+    kind: "lower",
+    name: "Lower 1",
+    subtitle: "Squat day",
+    focus: "Quads · Glutes · Hamstrings · Calves · Lower back",
+    blurb: "Squat first while you are fresh. The arm pair at the end is the third arm session of the week.",
+    minutes: 45,
     work: [
-      { slug: "barbell-back-squat", sets: "4", reps: "6–8" },
-      { slug: "back-extension", sets: "3", reps: "10–12", note: "Weighted — hold a plate to your chest. Start bodyweight and add load gradually." },
-      { slug: "leg-press", sets: "3", reps: "8–10" },
-      { slug: "leg-curl", sets: "4", reps: "10–12" },
-      { slug: "standing-calf-raise", sets: "4", reps: "10–12" },
+      { slug: "smith-squat", sets: 3, reps: [6, 10], rest: HEAVY, target: "Quads and glutes" },
+      { slug: "leg-press", sets: 3, reps: [8, 10], rest: HEAVY, target: "Quads and glutes", note: "Feet in the middle of the plate." },
+      { slug: "leg-curl", sets: 3, reps: [10, 12], rest: LIGHT, target: "Hamstrings" },
+      { slug: "standing-calf-raise", sets: 3, reps: [10, 12], rest: LIGHT, target: "Calves" },
+      { slug: "bird-dog", sets: 3, reps: [8, 8], unit: "per side", rest: LIGHT, target: "Lower back and core", note: "Hold each rep for 5 seconds." },
+      { slug: "db-curl", sets: 3, reps: [10, 12], rest: LIGHT, target: "Biceps", pair: "a" },
+      { slug: "lying-ez-bar-triceps-extension", sets: 3, reps: [10, 12], rest: LIGHT, target: "Triceps", pair: "a" },
     ],
   },
   {
-    id: "rest-1",
-    index: 3,
-    name: "Rest",
-    subtitle: "Recovery",
-    rest: true,
-    blurb: "Growth happens here, not in the gym. Walk, eat, sleep.",
-    work: [],
-  },
-  {
-    id: "upper-b",
-    index: 4,
-    name: "Upper B",
-    subtitle: "Volume / isolation",
-    focus: "Chest · Back · Shoulders",
-    blurb: "Same muscles as Upper A, different angles and higher reps — incline instead of flat, machines and cables instead of bars.",
+    id: "upper-2",
+    kind: "upper",
+    name: "Upper 2",
+    subtitle: "Lighter, more reps",
+    focus: "Chest · Back · Shoulders · Arms",
+    blurb: "Same muscles as Upper 1 from different angles, with lighter weights and more reps. This is the longest session.",
+    minutes: 50,
     work: [
-      { slug: "incline-chest-press", sets: "3", reps: "10–12", note: "Incline here, flat on Upper A, so the two days hit different parts of the chest." },
-      { slug: "pec-deck-fly", sets: "3", reps: "12–15" },
-      { slug: "lat-pulldown-wide", sets: "3", reps: "10–12", swapFor: "close-grip-lat-pulldown" },
-      { slug: "seated-row-machine", sets: "3", reps: "10–12" },
-      { slug: "straight-arm-pulldown", sets: "2", reps: "12–15" },
-      { slug: "machine-shoulder-press", sets: "3", reps: "10–12", note: "Use the alternate / neutral grip if the machine has one." },
-      { slug: "db-lateral-raise", sets: "3", reps: "12–15" },
-      { slug: "rear-delt-fly", sets: "3", reps: "15", swapFor: "cable-face-pull" },
+      { slug: "incline-chest-press", sets: 3, reps: [10, 12], rest: HEAVY, target: "Upper chest" },
+      { slug: "lat-pulldown-wide", sets: 3, reps: [10, 12], rest: HEAVY, target: "Lats" },
+      { slug: "chest-press", sets: 3, reps: [10, 12], rest: HEAVY, target: "Chest", note: "The flat machine, not the incline one." },
+      { slug: "seated-row-machine", sets: 3, reps: [10, 12], rest: HEAVY, target: "Middle back and rear shoulder", note: "Wide grip, palms facing down. Let your elbows flare out." },
+      { slug: "pec-deck-fly", sets: 3, reps: [12, 15], rest: LIGHT, target: "Chest", pair: "a" },
+      { slug: "rear-delt-fly", sets: 3, reps: [12, 15], rest: LIGHT, target: "Rear shoulder", note: "Same machine as the fly. Turn around to face the pad.", pair: "a" },
+      { slug: "db-lateral-raise", sets: 3, reps: [12, 15], rest: LIGHT, target: "Side shoulder" },
+      { slug: "hammer-curl", sets: 3, reps: [10, 12], rest: LIGHT, target: "Biceps and forearms", pair: "b" },
+      { slug: "cable-pushdown-bar", sets: 3, reps: [10, 12], rest: LIGHT, target: "Triceps", pair: "b" },
     ],
   },
   {
-    id: "lower-b",
-    index: 5,
-    name: "Lower B",
-    subtitle: "Volume / isolation",
-    focus: "Quads · Hamstrings · Glutes · Calves",
-    blurb: "No barbell. Machine work at higher reps, plus the hip abduction and adduction that Lower A doesn't cover.",
+    id: "lower-2",
+    kind: "lower",
+    name: "Lower 2",
+    subtitle: "Machines, more reps",
+    focus: "Quads · Glutes · Hamstrings · Hips · Calves · Lower back",
+    blurb: "No squat. Machine work at higher reps, plus the hip work Lower 1 doesn't cover.",
+    minutes: 45,
     work: [
-      { slug: "leg-extension", sets: "4", reps: "12–15" },
-      { slug: "leg-curl", sets: "3", reps: "12–15" },
-      { slug: "hip-abduction", sets: "2", reps: "15" },
-      { slug: "hip-adduction", sets: "2", reps: "15" },
-      { slug: "back-extension", sets: "3", reps: "12–15", note: "Bodyweight is fine here — the weighted version is on Lower A." },
-      { slug: "seated-calf-raise", sets: "4", reps: "15–20" },
+      { slug: "leg-extension", sets: 3, reps: [12, 15], rest: LIGHT, target: "Quads" },
+      { slug: "leg-press", sets: 3, reps: [12, 15], rest: HEAVY, target: "Glutes and hamstrings", note: "Feet high and wide on the plate. This stands in for a deadlift." },
+      { slug: "leg-curl", sets: 3, reps: [12, 15], rest: LIGHT, target: "Hamstrings" },
+      { slug: "hip-abduction", sets: 3, reps: [15, 15], rest: LIGHT, target: "Outer hip" },
+      { slug: "hip-adduction", sets: 3, reps: [15, 15], rest: LIGHT, target: "Inner thigh" },
+      { slug: "standing-calf-raise", sets: 3, reps: [12, 15], rest: LIGHT, target: "Calves" },
+      { slug: "farmers-carry", sets: 3, reps: [30, 40], unit: "sec", rest: LIGHT, target: "Lower back, core and grip" },
     ],
-  },
-  {
-    id: "arms",
-    index: 6,
-    name: "Arms",
-    subtitle: "Dedicated volume",
-    focus: "Biceps · Triceps · Traps",
-    blurb: "The third arm session of the week. Small muscles, fast recovery — they can take the extra frequency.",
-    work: [
-      { slug: "db-curl", sets: "3", reps: "10–12", group: "Biceps" },
-      { slug: "hammer-curl", sets: "3", reps: "10–12", group: "Biceps" },
-      { slug: "straight-bar-curl", sets: "3", reps: "10–12", swapFor: "cable-curl", group: "Biceps" },
-      { slug: "cable-reverse-curl", sets: "2", reps: "12–15", note: "Neutral wrist.", group: "Biceps" },
-      { slug: "lying-ez-bar-triceps-extension", sets: "3", reps: "10–12", group: "Triceps" },
-      { slug: "cable-pushdown-bar", sets: "3", reps: "12–15", swapFor: "cable-pushdown-rope", group: "Triceps" },
-      { slug: "cable-reverse-grip-pushdown", sets: "2", reps: "12–15", group: "Triceps" },
-      { slug: "shrugs", sets: "3", reps: "12–15", group: "Traps" },
-    ],
-  },
-  {
-    id: "rest-2",
-    index: 0,
-    name: "Rest",
-    subtitle: "Recovery",
-    rest: true,
-    blurb: "Second rest day. Back to Upper A tomorrow.",
-    work: [],
   },
 ];
 
-/** Cycle order, Monday first — how the week actually runs. */
-export const WEEK = ["upper-a", "lower-a", "rest-1", "upper-b", "lower-b", "arms", "rest-2"];
-
-export const DAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+/** The order the sessions run in. */
+export const QUEUE = DAYS.map((d) => d.id);
 
 export function getDay(id: string): Day | undefined {
   return DAYS.find((d) => d.id === id);
 }
 
-export function dayForDate(d: Date): Day {
-  return DAYS.find((x) => x.index === d.getDay()) ?? DAYS[0];
+/** The session that follows `id`, wrapping back to the start. */
+export function dayAfter(id: string): Day {
+  const i = QUEUE.indexOf(id);
+  return DAYS[(i + 1) % DAYS.length];
 }
 
-export const GENERAL_NOTES = [
-  {
-    title: "Warm up",
-    body: "5 minutes of light cardio, then 1–2 light ramp-up sets on the first exercise of the session.",
-  },
-  {
-    title: "Rest between sets",
-    body: "2–3 minutes on the heavy compounds (squat, bench, row, overhead press). 60–90 seconds on isolation work.",
-  },
-  {
-    title: "Progressive overload",
-    body: "This is what actually drives growth. Once you hit the top of a rep range with good form, add weight next session — even a small jump counts.",
-  },
-  {
-    title: "Bodyweight work",
-    body: "Once dips or push-ups get easy at 15+ reps, add a weighted vest or a plate, or slow the tempo down.",
-  },
-  {
-    title: "Deload",
-    body: "Every 6–8 weeks take one lighter week: same exercises at roughly 60% of your usual weights, stopping 3–4 reps short of failure.",
-  },
-  {
-    title: "Week A / B swaps",
-    body: "A few slots rotate on alternate weeks so you're not stacking two versions of the same movement into one session. Toggle the week at the top of any session to see which variation you're on.",
-  },
-];
+/** "6–10", "15", "8 per side", "30–40 sec". */
+export function repsLabel(w: SetSpec): string {
+  const [lo, hi] = w.reps;
+  const range = lo === hi ? `${lo}` : `${lo}–${hi}`;
+  return w.unit && w.unit !== "reps" ? `${range} ${w.unit}` : range;
+}
 
-export const WEEKLY_VOLUME = [
-  { muscle: "Chest", sets: 13, where: "Upper A + Upper B" },
-  { muscle: "Back", sets: 15, where: "Upper A + Upper B" },
-  { muscle: "Shoulders", sets: 14, where: "Upper A + Upper B" },
-  { muscle: "Biceps", sets: 17, where: "Upper A + Upper B + Arms" },
-  { muscle: "Triceps", sets: 14, where: "Upper A + Upper B + Arms" },
-  { muscle: "Quads", sets: 11, where: "Lower A + Lower B" },
-  { muscle: "Hamstrings / glutes", sets: 12, where: "Lower A + Lower B" },
-  { muscle: "Calves", sets: 8, where: "Lower A + Lower B" },
-];
+/** Rows of a session, with each back-to-back pair gathered into one block. */
+export function blocks(day: Day): { index: number; spec: SetSpec }[][] {
+  const out: { index: number; spec: SetSpec }[][] = [];
+  day.work.forEach((spec, index) => {
+    const prev = out[out.length - 1];
+    if (spec.pair && prev && prev[0].spec.pair === spec.pair) prev.push({ index, spec });
+    else out.push([{ index, spec }]);
+  });
+  return out;
+}
+
+/**
+ * Sets `--tone` for everything inside: amber on upper days, teal on lower.
+ * Components colour themselves with `var(--tone)` and never ask which day it is.
+ */
+export function tone(day: Day | undefined): CSSProperties {
+  return day ? ({ "--tone": `var(--${day.kind})` } as CSSProperties) : {};
+}

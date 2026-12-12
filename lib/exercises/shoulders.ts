@@ -2,44 +2,11 @@ import type { Exercise } from "../types";
 
 export const shoulders: Exercise[] = [
   {
-    slug: "barbell-overhead-press",
-    name: "Barbell Overhead Press",
-    aka: "Standing military press",
-    gear: "Barbell",
-    pattern: "Vertical press",
-    primary: ["frontDelts"],
-    secondary: ["sideDelts", "triceps", "core"],
-    tempo: 3,
-    setup: [
-      { part: "Rack height", text: "Set the hooks around upper-chest height — just below your shoulders — so you can unrack without going up on your toes." },
-      { part: "Grip width", text: "Just outside shoulder width. When you unrack, the bar should already be sitting on your front shoulders." },
-    ],
-    bodyPosition: [
-      { part: "Head", text: "Pulled back to start, then pushed 'through the window' as the bar passes your face." },
-      { part: "Shoulders", text: "Bar rests on the front delts to start, elbows slightly in front." },
-      { part: "Core", text: "Braced hard, glutes squeezed — this is what holds you upright." },
-      { part: "Arms", text: "Finish locked out overhead, biceps by your ears." },
-      { part: "Lower back", text: "No leaning back — stay tall." },
-      { part: "Feet", text: "Planted under the bar, roughly hip width." },
-    ],
-    cues: [
-      "Start with the bar on your front shoulders, elbows slightly in front, forearms vertical.",
-      "Squeeze your glutes and brace your abs. This stops you from leaning back as you press.",
-      "Pull your head back to start. Press up, then move your head forward as the bar clears it.",
-      "Finish with the bar over the middle of your foot, arms locked out by your ears.",
-    ],
-    mistakes: [
-      "Leaning back through the lower back instead of bracing.",
-      "Pressing the bar around your face in a big arc rather than moving your head.",
-      "Stopping short overhead, with the bar still in front of the body.",
-    ],
-  },
-
-  {
     slug: "machine-shoulder-press",
     name: "Machine Shoulder Press",
     aka: "Alternate grip",
     gear: "Machine",
+    setting: "Seat height",
     pattern: "Vertical press",
     primary: ["frontDelts"],
     secondary: ["sideDelts", "triceps"],
@@ -71,8 +38,9 @@ export const shoulders: Exercise[] = [
 
   {
     slug: "db-lateral-raise",
-    name: "DB Lateral Raise",
+    name: "Dumbbell Lateral Raise",
     gear: "Dumbbells",
+    videoQuery: "dumbbell lateral raise proper form",
     pattern: "Shoulder abduction",
     primary: ["sideDelts"],
     secondary: ["traps"],
@@ -105,6 +73,8 @@ export const shoulders: Exercise[] = [
     name: "Rear Delt Fly",
     aka: "Reverse pec deck, or crossed cables",
     gear: "Machine / Cable",
+    setting: "Seat height and arm start position",
+    videoQuery: "reverse pec deck rear delt fly proper form",
     pattern: "Horizontal abduction",
     primary: ["rearDelts"],
     secondary: ["upperBack"],
@@ -137,6 +107,7 @@ export const shoulders: Exercise[] = [
     slug: "cable-face-pull",
     name: "Cable Face Pull",
     gear: "Cable",
+    setting: "Pulley height",
     pattern: "Horizontal pull, high",
     primary: ["rearDelts"],
     secondary: ["upperBack", "traps"],

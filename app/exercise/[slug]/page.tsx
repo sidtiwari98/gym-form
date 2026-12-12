@@ -1,9 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import GuideViewer from "@/components/GuideViewer";
+import Back from "@/components/Back";
 import ExerciseNav from "@/components/ExerciseNav";
+import GuideViewer from "@/components/GuideViewer";
+import { ChevronRight } from "@/components/Icons";
+import LogCard from "@/components/LogCard";
 import { EXERCISES, getExercise } from "@/lib/exercises";
-import { getDay } from "@/lib/routine";
+import { getDay, tone } from "@/lib/routine";
 import { getGuideArt } from "@/lib/guide";
 import { MUSCLE_LABEL, MUSCLE_LOCATION, type Checkpoint } from "@/lib/types";
 
@@ -27,120 +29,114 @@ export default async function ExercisePage({
   const index = i ? parseInt(i, 10) : NaN;
 
   return (
-    <main className="pt-6">
-      <Link
-        href={day ? `/day/${day.id}` : "/"}
-        className="inline-flex items-center gap-1 text-[14px] text-[var(--muted)] -ml-1 mb-3"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="m15 6-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        {day ? day.name : "Week"}
-      </Link>
+    <main className="pt-5" style={tone(day)}>
+      <Back href={day ? `/day/${day.id}` : "/"}>{day ? day.name : "Home"}</Back>
 
-      <header className="mb-4">
-        <h1 className="text-[24px] font-bold tracking-tight leading-tight">{ex.name}</h1>
-        {ex.aka && <p className="text-[14px] text-[var(--muted)] mt-0.5">{ex.aka}</p>}
-        <div className="flex flex-wrap gap-1.5 mt-2.5">
-          <Chip>{ex.gear}</Chip>
-          <Chip>{ex.pattern}</Chip>
-        </div>
+      <header className="mb-4 px-1">
+        <h1 className="text-[30px] font-extrabold tracking-tight leading-[1.1]">{ex.name}</h1>
+        <p className="text-[15px] text-[var(--muted)] mt-1.5">
+          {[ex.aka, ex.gear].filter(Boolean).join(" · ")}
+        </p>
       </header>
+
+      <LogCard slug={ex.slug} dayId={day?.id} index={Number.isNaN(index) ? undefined : index} />
+
+      <h2 className="label mt-9 mb-3 px-1">How to do it</h2>
 
       {art && <GuideViewer ex={ex} art={art} />}
 
-      <section className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5">
-        <div className="text-[12px] font-bold uppercase tracking-wider text-[var(--muted)] mb-2">
-          Working
-        </div>
-        <div className="flex flex-wrap gap-1.5 mb-3">
-          {ex.primary.map((m) => (
-            <span
-              key={m}
-              className="text-[12px] font-semibold px-2.5 py-1 rounded-lg"
-              style={{ background: "color-mix(in srgb, var(--m1) 22%, transparent)", color: "var(--m1)" }}
-            >
-              {MUSCLE_LABEL[m]}
-            </span>
-          ))}
-          {(ex.secondary ?? []).map((m) => (
-            <span
-              key={m}
-              className="text-[12px] font-medium px-2.5 py-1 rounded-lg"
-              style={{ background: "color-mix(in srgb, var(--m2) 18%, transparent)", color: "var(--m2)" }}
-            >
-              {MUSCLE_LABEL[m]}
-            </span>
-          ))}
-        </div>
-        <ul className="space-y-1.5">
-          {[...ex.primary, ...(ex.secondary ?? [])].map((m) => (
-            <li key={m} className="text-[13px] leading-relaxed">
-              <span className="font-semibold">{MUSCLE_LABEL[m]}:</span>{" "}
-              <span className="text-[var(--muted)]">{MUSCLE_LOCATION[m]}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <a
+        href={videoSearch(ex.videoQuery ?? `${ex.name} proper form`)}
+        target="_blank"
+        rel="noreferrer"
+        className="card mt-2.5 flex items-center justify-center gap-2 h-[54px] text-[16px] font-bold active:bg-[var(--panel-2)]"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ color: "var(--tone)" }}>
+          <path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7l-10.2-6.4A1 1 0 0 0 8 5.6Z" />
+        </svg>
+        Watch real videos of this
+      </a>
 
-      {ex.setup && ex.setup.length > 0 && (
-        <Section title="Setting up the machine" accent>
-          <Checklist items={ex.setup} />
-        </Section>
-      )}
+      <div className="card mt-2.5 overflow-hidden">
+        <Fold title="Muscles worked">
+          <div className="flex flex-wrap gap-1.5 mb-3">
+            {ex.primary.map((m) => (
+              <Tag key={m} color="var(--m1)">{MUSCLE_LABEL[m]}</Tag>
+            ))}
+            {(ex.secondary ?? []).map((m) => (
+              <Tag key={m} color="var(--m2)">{MUSCLE_LABEL[m]}</Tag>
+            ))}
+          </div>
+          <ul className="space-y-2">
+            {[...ex.primary, ...(ex.secondary ?? [])].map((m) => (
+              <li key={m}>
+                <span className="font-bold">{MUSCLE_LABEL[m]}:</span>{" "}
+                <span className="text-[var(--muted)]">{MUSCLE_LOCATION[m]}</span>
+              </li>
+            ))}
+          </ul>
+        </Fold>
 
-      {ex.bodyPosition && ex.bodyPosition.length > 0 && (
-        <Section title="Body position, head to toe" accent>
-          <Checklist items={ex.bodyPosition} />
-        </Section>
-      )}
+        {ex.setup && ex.setup.length > 0 && (
+          <Fold title="Setting up">
+            <Checklist items={ex.setup} />
+          </Fold>
+        )}
 
-      <Section title="Form cues">
-        <ul className="space-y-2.5">
-          {ex.cues.map((c, n) => (
-            <li key={n} className="flex gap-2.5">
-              <span className="shrink-0 w-5 h-5 rounded-md bg-[var(--accent-dim)] text-[var(--accent)] text-[11px] font-bold grid place-items-center mt-0.5">
-                {n + 1}
-              </span>
-              <span className="text-[14px] leading-relaxed">{c}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        {ex.bodyPosition && ex.bodyPosition.length > 0 && (
+          <Fold title="Body position, head to toe">
+            <Checklist items={ex.bodyPosition} />
+          </Fold>
+        )}
 
-      <Section title="Common mistakes">
-        <ul className="space-y-2.5">
-          {ex.mistakes.map((m, n) => (
-            <li key={n} className="flex gap-2.5">
-              <span className="shrink-0 mt-[7px] w-1.5 h-1.5 rounded-full bg-[var(--bad)]" />
-              <span className="text-[14px] leading-relaxed text-[var(--muted)]">{m}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
+        <Fold title="Form cues" open>
+          <ol className="space-y-3">
+            {ex.cues.map((c, n) => (
+              <li key={n} className="flex gap-3">
+                <span
+                  className="shrink-0 w-6 h-6 rounded-lg text-[12px] font-extrabold grid place-items-center mt-0.5"
+                  style={{ background: "color-mix(in srgb, var(--tone) 18%, transparent)", color: "var(--tone)" }}
+                >
+                  {n + 1}
+                </span>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ol>
+        </Fold>
 
-      {ex.videoUrl && (
-        <a
-          href={ex.videoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5 text-[14px] font-semibold"
-        >
-          Watch real footage
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
-      )}
+        <Fold title="Common mistakes">
+          <ul className="space-y-3">
+            {ex.mistakes.map((m, n) => (
+              <li key={n} className="flex gap-3">
+                <span className="shrink-0 mt-[9px] w-1.5 h-1.5 rounded-full bg-[var(--bad)]" />
+                <span>{m}</span>
+              </li>
+            ))}
+          </ul>
+        </Fold>
+      </div>
 
       {day && !Number.isNaN(index) && <ExerciseNav dayId={day.id} index={index} />}
     </main>
   );
 }
 
-function Chip({ children }: { children: React.ReactNode }) {
+/**
+ * A YouTube search rather than one fixed video: a search for the exercise by
+ * name always has current results, where a hard-coded link dies the day its
+ * uploader removes it.
+ */
+function videoSearch(query: string): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+}
+
+function Tag({ color, children }: { color: string; children: React.ReactNode }) {
   return (
-    <span className="text-[12px] font-medium px-2.5 py-1 rounded-lg bg-[var(--panel-2)] text-[var(--muted)] border border-[var(--line)]">
+    <span
+      className="text-[13px] font-bold px-2.5 py-1 rounded-lg"
+      style={{ background: `color-mix(in srgb, ${color} 20%, transparent)`, color }}
+    >
       {children}
     </span>
   );
@@ -148,32 +144,27 @@ function Chip({ children }: { children: React.ReactNode }) {
 
 function Checklist({ items }: { items: Checkpoint[] }) {
   return (
-    <ol className="space-y-2.5">
+    <ol className="space-y-3.5">
       {items.map((b, n) => (
-        <li key={n} className="flex gap-2.5">
-          <span className="shrink-0 w-[88px] text-[12px] font-bold text-[var(--accent)] mt-0.5">
+        <li key={n}>
+          <div className="text-[13px] font-bold" style={{ color: "var(--tone)" }}>
             {b.part}
-          </span>
-          <span className="text-[14px] leading-relaxed">{b.text}</span>
+          </div>
+          <div className="mt-0.5">{b.text}</div>
         </li>
       ))}
     </ol>
   );
 }
 
-function Section({
-  title, children, accent,
-}: { title: string; children: React.ReactNode; accent?: boolean }) {
+function Fold({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
   return (
-    <section className="mt-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5">
-      <div
-        className={`text-[12px] font-bold uppercase tracking-wider mb-2.5 ${
-          accent ? "text-[var(--accent)]" : "text-[var(--muted)]"
-        }`}
-      >
-        {title}
-      </div>
-      {children}
-    </section>
+    <details className="fold" open={open}>
+      <summary>
+        <span className="flex-1">{title}</span>
+        <ChevronRight />
+      </summary>
+      <div className="px-4 pb-5 text-[15px] leading-relaxed">{children}</div>
+    </details>
   );
 }
