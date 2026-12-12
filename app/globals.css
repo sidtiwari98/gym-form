@@ -25,30 +25,10 @@
   --bad: #ff6b6b;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f2f4f8;
-    --panel: #ffffff;
-    --panel-2: #edf0f5;
-    --line: #dfe4ec;
-    --text: #131820;
-    --muted: #5c6a7d;
-
-    --upper: #c2610c;
-    --lower: #0d8577;
-    --on-tone: #ffffff;
-
-    --shadow: 0 1px 2px rgb(16 24 40 / 0.05), 0 4px 16px rgb(16 24 40 / 0.06);
-
-    --fig: #263143;
-    --m1: #e2591b;
-    --m2: #1690b8;
-    --bad: #c2331f;
-  }
-}
-
 html {
   background: var(--bg);
+  /* Dark only, whatever the phone is set to. Keeps form controls and scrollbars dark too. */
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
