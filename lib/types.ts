@@ -63,27 +63,48 @@ export type Exercise = {
   bodyPosition?: Checkpoint[];
   /** Seconds per rep; drives the animation speed. */
   tempo?: number;
-  /** Optional real footage, for anything the drawing can't fully carry. */
-  videoUrl?: string;
+  /**
+   * What is worth writing down about this machine so it's set the same way
+   * every visit — "Seat height", "Pulley height". Absent when there is nothing
+   * to adjust; the log then offers no setting field.
+   */
+  setting?: string;
+  /**
+   * What the number in the log means. "weight" (default) is the load moved,
+   * "assist" is help from the machine — less is harder — and "none" is for
+   * bodyweight work with nothing to write down.
+   */
+  load?: "weight" | "assist" | "none";
+  /** Search words for the video link, when the name alone would find the wrong thing. */
+  videoQuery?: string;
 };
 
 export type SetSpec = {
   slug: string;
-  sets: string;
-  reps: string;
+  sets: number;
+  /** Rep range, low to high. The same number twice means a fixed target. */
+  reps: [number, number];
+  /** What one "rep" counts. Defaults to reps. */
+  unit?: "reps" | "sec" | "per side";
+  /** Rest after each set, or after each round for a back-to-back pair. */
+  rest: string;
+  /** The muscle this slot is here for, in plain words. */
+  target: string;
   note?: string;
-  /** Present when this slot rotates on week 2. */
-  swapFor?: string;
-  group?: string;
+  /**
+   * Rows that share a letter are done back to back: one set of each with no
+   * rest between, then rest. They must sit next to each other in `work`.
+   */
+  pair?: string;
 };
 
 export type Day = {
   id: string;
-  index: number;
   name: string;
   subtitle: string;
-  rest?: boolean;
-  focus?: string;
-  blurb?: string;
+  focus: string;
+  blurb: string;
+  /** Rough lifting time, not counting the warm-up. */
+  minutes: number;
   work: SetSpec[];
 };

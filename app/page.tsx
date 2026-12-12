@@ -1,62 +1,35 @@
-import WeekList from "@/components/WeekList";
-import { GENERAL_NOTES, WEEKLY_VOLUME } from "@/lib/routine";
-import { EXERCISES } from "@/lib/exercises";
+import Link from "next/link";
+import NextUp from "@/components/NextUp";
 
 export default function Home() {
   return (
     <main className="pt-8">
-      <header className="mb-6">
+      <header className="mb-5">
         <h1 className="text-[27px] font-bold tracking-tight">Gym Form</h1>
-        <p className="text-[15px] text-[var(--muted)] mt-1">
-          5-day upper / lower / arms split. {EXERCISES.length} exercises, front and side view.
+        <p className="text-[14px] text-[var(--muted)] mt-1">
+          Four sessions, in order. Do the next one each time you go.
         </p>
       </header>
 
-      <WeekList />
+      <NextUp />
 
-      <section className="mt-8">
-        <h2 className="text-[13px] font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">
-          How to run it
-        </h2>
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] divide-y divide-[var(--line)]">
-          {GENERAL_NOTES.map((n) => (
-            <div key={n.title} className="p-3.5">
-              <div className="font-semibold text-[15px]">{n.title}</div>
-              <p className="text-[14px] leading-relaxed text-[var(--muted)] mt-0.5">{n.body}</p>
-            </div>
-          ))}
+      <Link
+        href="/help"
+        className="mt-8 flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5 active:bg-[var(--panel-2)]"
+      >
+        <div className="shrink-0 w-10 h-10 rounded-xl bg-[var(--panel-2)] grid place-items-center text-[18px] font-bold text-[var(--accent)]">
+          ?
         </div>
-      </section>
-
-      <section className="mt-8">
-        <h2 className="text-[13px] font-bold uppercase tracking-wider text-[var(--muted)] mb-2.5">
-          Weekly volume
-        </h2>
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5">
-          <div className="space-y-2.5">
-            {WEEKLY_VOLUME.map((v) => (
-              <div key={v.muscle}>
-                <div className="flex items-baseline justify-between gap-3 text-[14px]">
-                  <span className="font-medium">{v.muscle}</span>
-                  <span className="tabular-nums text-[var(--muted)]">
-                    ~{v.sets} sets
-                  </span>
-                </div>
-                <div className="mt-1 h-1.5 rounded-full bg-[var(--panel-2)] overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-[var(--accent)]"
-                    style={{ width: `${Math.min(100, (v.sets / 20) * 100)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
+        <div className="min-w-0 flex-1">
+          <div className="font-semibold">Coach notes</div>
+          <div className="text-[13px] text-[var(--muted)]">
+            Rest times, adding weight, missed days, lower back, fat loss
           </div>
-          <p className="text-[13px] leading-relaxed text-[var(--muted)] mt-3.5 pt-3.5 border-t border-[var(--line)]">
-            All inside or near the 10–20 sets per week range generally used as a hypertrophy target
-            for natural lifters — enough to drive growth, not so much that it tips into junk volume.
-          </p>
         </div>
-      </section>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="shrink-0 text-[var(--muted)]">
+          <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </Link>
     </main>
   );
 }

@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Gym Form",
-  description: "Front and side view form reference for a 5-day upper / lower / arms split.",
+  description: "Your four-session gym plan, with form guides, a weight log and coach notes.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Gym Form" },
 };

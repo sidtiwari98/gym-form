@@ -24,6 +24,7 @@
   --m2: #3ec5f0;
   --cue: #ffd166;
   --bad: #ff6b6b;
+  --good: #4ade80;
 }
 
 @media (prefers-color-scheme: light) {
@@ -50,6 +51,7 @@
     --m2: #1690b8;
     --cue: #a16207;
     --bad: #c2331f;
+    --good: #15803d;
   }
 }
 

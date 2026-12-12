@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideViewer from "@/components/GuideViewer";
 import ExerciseNav from "@/components/ExerciseNav";
+import LogCard from "@/components/LogCard";
 import { EXERCISES, getExercise } from "@/lib/exercises";
 import { getDay } from "@/lib/routine";
 import { getGuideArt } from "@/lib/guide";
@@ -35,7 +36,7 @@ export default async function ExercisePage({
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
           <path d="m15 6-6 6 6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        {day ? day.name : "Week"}
+        {day ? day.name : "Home"}
       </Link>
 
       <header className="mb-4">
@@ -47,7 +48,25 @@ export default async function ExercisePage({
         </div>
       </header>
 
+      <LogCard slug={ex.slug} dayId={day?.id} index={Number.isNaN(index) ? undefined : index} />
+
+      <h2 className="text-[13px] font-bold uppercase tracking-wider text-[var(--muted)] mt-7 mb-2.5">
+        How to do it
+      </h2>
+
       {art && <GuideViewer ex={ex} art={art} />}
+
+      <a
+        href={videoSearch(ex.videoQuery ?? `${ex.name} proper form`)}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] h-12 text-[14px] font-semibold active:bg-[var(--panel-2)]"
+      >
+        Watch real videos of this
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
 
       <section className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5">
         <div className="text-[12px] font-bold uppercase tracking-wider text-[var(--muted)] mb-2">
@@ -84,7 +103,7 @@ export default async function ExercisePage({
       </section>
 
       {ex.setup && ex.setup.length > 0 && (
-        <Section title="Setting up the machine" accent>
+        <Section title="Setting up" accent>
           <Checklist items={ex.setup} />
         </Section>
       )}
@@ -119,23 +138,18 @@ export default async function ExercisePage({
         </ul>
       </Section>
 
-      {ex.videoUrl && (
-        <a
-          href={ex.videoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 flex items-center justify-center gap-2 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3.5 text-[14px] font-semibold"
-        >
-          Watch real footage
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
-      )}
-
       {day && !Number.isNaN(index) && <ExerciseNav dayId={day.id} index={index} />}
     </main>
   );
+}
+
+/**
+ * A YouTube search rather than one fixed video: a search for the exercise by
+ * name always has current results, where a hard-coded link dies the day its
+ * uploader removes it.
+ */
+function videoSearch(query: string): string {
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
 }
 
 function Chip({ children }: { children: React.ReactNode }) {
