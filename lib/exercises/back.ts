@@ -6,6 +6,7 @@ export const back: Exercise[] = [
     name: "Assisted Pull-up",
     aka: "Machine assisted pull-up",
     gear: "Machine",
+    setting: "Which handles you grip",
     load: "assist",
     pattern: "Vertical pull",
     primary: ["lats"],

@@ -72,6 +72,8 @@ export type Progress = {
   next: string;
   /** The last session marked done, and when. */
   last?: { id: string; at: string };
+  /** When each recent session was finished, newest last. */
+  history?: string[];
 };
 
 const PROGRESS_KEY = "gymform:progress";
@@ -80,13 +82,23 @@ const NO_PROGRESS: Progress = { next: "upper-1" };
 export const useProgress = () => useStored<Progress>(PROGRESS_KEY, NO_PROGRESS);
 
 export function markDone(id: string, next: string) {
-  write<Progress>(PROGRESS_KEY, { next, last: { id, at: new Date().toISOString() } });
+  const at = new Date().toISOString();
+  const history = [...(read<Progress>(PROGRESS_KEY, NO_PROGRESS).history ?? []), at].slice(-40);
+  write<Progress>(PROGRESS_KEY, { next, last: { id, at }, history });
+}
+
+/** Sessions finished since Monday morning. */
+export function doneThisWeek(p: Progress): number {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  return (p.history ?? []).filter((at) => new Date(at) >= start).length;
 }
 
 /* ── Log ─────────────────────────────────────────────────────────────── */
 
-/** What you lifted, per exercise per session — the two row days use different weights. */
-export type SetLog = { weight: string; reps: string[]; at: string };
+/** The weight used, per exercise per session — the two row days use different weights. */
+export type SetLog = { weight: string; at: string };
 
 /** What stays true about an exercise whichever session it's in. */
 export type GearLog = { setting: string; note: string };
@@ -103,26 +115,17 @@ export const useLog = () => useStored<Log>(LOG_KEY, NO_LOG);
 
 export const setKey = (dayId: string, slug: string) => `${dayId}:${slug}`;
 
-export function saveSets(dayId: string, slug: string, weight: string, reps: string[]) {
+export function saveWeight(dayId: string, slug: string, weight: string) {
   const log = read<Log>(LOG_KEY, NO_LOG);
   write<Log>(LOG_KEY, {
     ...log,
-    sets: { ...log.sets, [setKey(dayId, slug)]: { weight, reps, at: new Date().toISOString() } },
+    sets: { ...log.sets, [setKey(dayId, slug)]: { weight, at: new Date().toISOString() } },
   });
 }
 
 export function saveGear(slug: string, gear: GearLog) {
   const log = read<Log>(LOG_KEY, NO_LOG);
   write<Log>(LOG_KEY, { ...log, gear: { ...log.gear, [slug]: gear } });
-}
-
-/** "12.5 kg · 10, 9, 8" — or null when nothing has been logged yet. */
-export function setSummary(s: SetLog | undefined, unitLabel = "kg"): string | null {
-  if (!s) return null;
-  const reps = s.reps.filter((r) => r.trim() !== "").join(", ");
-  const weight = s.weight.trim() ? `${s.weight.trim()} ${unitLabel}` : "";
-  const text = [weight, reps].filter(Boolean).join(" · ");
-  return text || null;
 }
 
 /** Whole days between an ISO timestamp and now. */

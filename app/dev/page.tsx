@@ -31,7 +31,7 @@ export default function DevPage() {
                 {art.order.map((frame, i) => (
                   <div
                     key={frame}
-                    className="relative aspect-square rounded-xl bg-[var(--panel)] border border-[var(--line)] overflow-hidden"
+                    className="relative aspect-square rounded-xl bg-[var(--panel-2)] overflow-hidden"
                   >
                     <GuideFigure art={art} pos={i} debug alt={`${ex.name} frame ${frame}`} />
                     <span className="absolute bottom-1 left-1.5 text-[9px] font-mono text-[var(--muted)]">

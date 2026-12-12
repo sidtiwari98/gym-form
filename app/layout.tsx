@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0d12" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#090b10" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f4f8" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <div className="mx-auto w-full max-w-[560px] px-4 pb-16">{children}</div>
+        <div className="mx-auto w-full max-w-[560px] px-3.5 pb-16">{children}</div>
       </body>
     </html>
   );

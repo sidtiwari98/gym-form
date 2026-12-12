@@ -100,6 +100,16 @@ export const COACH: Topic[] = [
         ],
       },
       {
+        q: "Should the weight go up on every set?",
+        a: [
+          "No. Use the same weight for all 3 sets. The weight goes up from one session to the next, not from one set to the next.",
+          "Muscle grows from hard sets. A hard set ends when you could do only 1 or 2 more reps. If you raise the weight each set, the first sets are too easy and only the last one counts.",
+          "Example: your best flat dumbbell press is 12.5 kg. Do a light warm-up set with about 7.5 kg. Then do all 3 sets with 12.5 kg. You might get 8, 7, 6. Stay at 12.5 kg until you get 10, 10, 10. Then move to 15 kg.",
+          "If your first set with a weight gives 5 reps or fewer, it is too heavy for now. Use the next weight down for all 3 sets.",
+          "The one lighter set is the warm-up before the first exercise. It does not count as one of the 3.",
+        ],
+      },
+      {
         q: "How hard should each set be?",
         a: [
           "Stop when you could do only 1 or 2 more reps with good form. The last reps should be slow and hard, but still clean.",
@@ -111,8 +121,9 @@ export const COACH: Topic[] = [
         q: "When do I add weight?",
         a: [
           "Each exercise has a rep range, like 6–10. Start with a weight you can do for the low number.",
+          "Use that same weight for all 3 sets. Your reps will drop a little from set to set, like 9, 8, 7. That is normal.",
           "Keep that weight until you hit the top number on all 3 sets. Then go up by the smallest step next time. Your reps will drop back toward the low number, and you build up again.",
-          "Type your weight and reps into each exercise page. The app tells you when it is time to go up.",
+          "Save your weight on each exercise page, so you know where you are next time. The rule for that exercise is written under it.",
           "If a set falls below the low number, the weight is too heavy. Go down one step.",
         ],
       },
@@ -156,7 +167,7 @@ export const COACH: Topic[] = [
       {
         q: "Where do I save my machine settings?",
         a: [
-          "On each exercise page, under your numbers. Write the seat height or pin number once, like \"seat on 4\". It shows every time you open that exercise.",
+          "On each exercise page, in the box called \"Machine set to\". Write it once, like \"5\" or \"L and 2nd hinge\". It shows every time you open that exercise, and in the session list.",
           "There is also a note box on every exercise for anything else you want to remember.",
         ],
       },

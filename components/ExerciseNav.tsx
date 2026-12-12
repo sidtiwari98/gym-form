@@ -20,14 +20,14 @@ export default function ExerciseNav({ dayId, index }: { dayId: string; index: nu
   const next = at(index + 1);
 
   return (
-    <nav className="mt-6 grid grid-cols-2 gap-2">
+    <nav className="mt-2.5 grid grid-cols-2 gap-2.5">
       {prev ? (
         <Link
           href={prev.href}
-          className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 active:bg-[var(--panel-2)]"
+          className="card p-4 active:bg-[var(--panel-2)]"
         >
           <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Previous</div>
-          <div className="text-[14px] font-semibold leading-tight mt-0.5 line-clamp-2">{prev.name}</div>
+          <div className="text-[15px] font-bold leading-tight mt-1 line-clamp-2">{prev.name}</div>
         </Link>
       ) : (
         <div />
@@ -35,18 +35,18 @@ export default function ExerciseNav({ dayId, index }: { dayId: string; index: nu
       {next ? (
         <Link
           href={next.href}
-          className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 text-right active:bg-[var(--panel-2)]"
+          className="card p-4 text-right active:bg-[var(--panel-2)]"
         >
           <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">Next</div>
-          <div className="text-[14px] font-semibold leading-tight mt-0.5 line-clamp-2">{next.name}</div>
+          <div className="text-[15px] font-bold leading-tight mt-1 line-clamp-2">{next.name}</div>
         </Link>
       ) : (
         <Link
           href={`/day/${dayId}`}
-          className="rounded-2xl border border-[var(--accent)] bg-[var(--panel)] p-3 text-right active:bg-[var(--panel-2)]"
+          className="card-tone p-4 text-right"
         >
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">Last one</div>
-          <div className="text-[14px] font-semibold leading-tight mt-0.5">Back to {day.name} to finish</div>
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--tone)]">Last one</div>
+          <div className="text-[15px] font-bold leading-tight mt-1">Back to {day.name} to finish</div>
         </Link>
       )}
     </nav>

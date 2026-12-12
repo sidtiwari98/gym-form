@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Day, SetSpec } from "./types";
 
 /**
@@ -14,6 +15,7 @@ const LIGHT = "60 sec";
 export const DAYS: Day[] = [
   {
     id: "upper-1",
+    kind: "upper",
     name: "Upper 1",
     subtitle: "Heavier",
     focus: "Chest · Back · Shoulders · Arms",
@@ -32,6 +34,7 @@ export const DAYS: Day[] = [
   },
   {
     id: "lower-1",
+    kind: "lower",
     name: "Lower 1",
     subtitle: "Squat day",
     focus: "Quads · Glutes · Hamstrings · Calves · Lower back",
@@ -49,6 +52,7 @@ export const DAYS: Day[] = [
   },
   {
     id: "upper-2",
+    kind: "upper",
     name: "Upper 2",
     subtitle: "Lighter, more reps",
     focus: "Chest · Back · Shoulders · Arms",
@@ -68,6 +72,7 @@ export const DAYS: Day[] = [
   },
   {
     id: "lower-2",
+    kind: "lower",
     name: "Lower 2",
     subtitle: "Machines, more reps",
     focus: "Quads · Glutes · Hamstrings · Hips · Calves · Lower back",
@@ -114,4 +119,12 @@ export function blocks(day: Day): { index: number; spec: SetSpec }[][] {
     else out.push([{ index, spec }]);
   });
   return out;
+}
+
+/**
+ * Sets `--tone` for everything inside: amber on upper days, teal on lower.
+ * Components colour themselves with `var(--tone)` and never ask which day it is.
+ */
+export function tone(day: Day | undefined): CSSProperties {
+  return day ? ({ "--tone": `var(--${day.kind})` } as CSSProperties) : {};
 }

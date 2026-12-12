@@ -100,6 +100,8 @@ export type SetSpec = {
 
 export type Day = {
   id: string;
+  /** Drives the colour the session is shown in. */
+  kind: "upper" | "lower";
   name: string;
   subtitle: string;
   focus: string;

@@ -7,12 +7,13 @@ behind the plan.
 
 ## How it's used
 
-- **Home** shows the next session. Sessions run as a queue — Upper 1, Lower 1,
+- **Home** shows the next session. Upper days are amber and lower days teal
+  throughout (`--tone` in `app/globals.css`). Sessions run as a queue — Upper 1, Lower 1,
   Upper 2, Lower 2 — with no weekdays, so a missed day just pauses it.
 - **A session** lists its exercises with sets, reps and the target muscle.
   "Done" at the bottom moves the queue on.
-- **An exercise** shows today's target, a log (weight, reps per set, machine
-  setting, a note), the animation, a link to real videos, and the form guide.
+- **An exercise** shows today's target, a log (weight, machine setting,
+  a note), the animation, a link to real videos, and the form guide.
 - **Coach notes** (`/help`) answer the questions about the plan: rest, adding
   weight, missed days, lower back, fat loss, weekly sets.
 
